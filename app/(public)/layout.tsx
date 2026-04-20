@@ -1,5 +1,4 @@
 import Header from "@/src/components/ui/Header";
-import Logo from "@/src/components/ui/Logo";
 
 export default function PublicLayout({
   children,
@@ -11,13 +10,7 @@ export default function PublicLayout({
       <Header />
       <main
         className="
-          flex-1
-          overflow-hidden
-          relative
-          z-10
-          max-w-7xl
-        "
-      >
+          flex-1 relative z-10 w-full">
         {children}
       </main>
     </>

@@ -1,7 +1,11 @@
-import React from 'react'
+import About from "@/src/features/home/components/about/About";
 
-export default function About() {
+
+export default function AboutPage() {
   return (
-    <div>About page</div>
+    <div>
+      hola
+    </div>
   )
 }
+

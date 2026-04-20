@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import Heading from "@/src/components/ui/typography/Heading";
 import Image from "next/image";
@@ -8,36 +8,29 @@ export default function Hero() {
   return (
     <section
       className="
-        fixed inset-0
-        w-full
-        min-h-screen
-        flex items-start
-        pt-28 pt-32 md:pt-40
-        overflow-hidden
-      "
+        relative min-h-screen flex items-center justify-center w-full"
     >
       {/* BACKGROUND */}
-      <div
-        className="
-          absolute inset-0
-          bg-[url('/images/hero/hero-home.png')]
-          bg-cover
-          bg-top
-          bg-no-repeat
-        "
-      />
+      <div className="absolute inset-0 -z-10">
+        <div
+          className="
+      w-full h-full
+      bg-[url('/images/hero/hero-home.png')]
+      bg-cover bg-top bg-no-repeat
+    "
+        />
+        <div className="absolute inset-0 bg-black/60" />
+      </div>
 
       {/* OVERLAY */}
       <div className="absolute inset-0 bg-black/60" />
-
       {/* CONTENT */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
-
+      <div className="max-w-6xl relative z-10 w-full mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
         {/* TEXT */}
-        <div className="flex flex-col gap-4 text-white">
+        <div className="flex flex-col gap-4 text-white p-5">
           <Heading
             level={1}
-            className="italic tracking-wide text-[26px] text-[30px] md:text-[32px] font-(family-name:--font-great-vibes)"
+            className="italic tracking-wide text-center  text-[30px] md:text-[32px] font-(family-name:--font-great-vibes)"
           >
             Its Quick & Amusing!
           </Heading>
@@ -69,14 +62,13 @@ export default function Hero() {
         {/* IMAGE */}
         <div className="flex justify-center relative">
           {/* ICONOS CLICKABLES */}
-          <div className="z-20 pointer-events-auto absolute inset-0">
-
+          <div className="hidden md:flex z-20 pointer-events-auto absolute inset-0">
             {/* ITEM 1 */}
             <button
               className="
       absolute
       top-0 left-15
-      md:top-[12%] md:left-[2%] lg:left-[10%]
+      md:top-[12%] md:left-[2%] lg:left-[8%]
       group
     "
               onClick={() => console.log("categoria 1")}
@@ -99,7 +91,7 @@ export default function Hero() {
               className="
       absolute
       top-32 left-0
-      md:top-[48%] md:-left-[8%] lg:left-[4%]
+      md:top-[48%] md:-left-[8%] lg:-left-2
       group
     "
               onClick={() => console.log("categoria 2")}
@@ -122,7 +114,7 @@ export default function Hero() {
               className="
       absolute
       bottom-2 left-16
-      md:bottom-[3%] md:left-12 lg:left-26
+      md:bottom-[3%] md:left-12 lg:left-20
       group
     "
               onClick={() => console.log("categoria 3")}
@@ -139,10 +131,9 @@ export default function Hero() {
       "
               />
             </button>
-
           </div>
-          <div className="relative w-75 md:w-105 lg:w-120 aspect-square z-10">
 
+          <div className="relative w-75 md:w-105 lg:w-120 aspect-square z-10">
             {/* HOJA */}
             <Image
               src="/images/hero/hoja.svg"
@@ -151,7 +142,8 @@ export default function Hero() {
               className="
                 object-contain
                 z-0
-                translate-x-[40%] md:translate-x-[50%]
+                lg:translate-x-[50%]
+                translate-y-10
                 opacity-60
                 pointer-events-none
               "
@@ -163,14 +155,80 @@ export default function Hero() {
                 src="/images/hero/hero-1.png"
                 alt="Hero Image"
                 fill
-                className="object-cover rounded-full ml-10"
+                className="object-cover rounded-full lg:ml-10"
                 priority
               />
             </div>
-
           </div>
         </div>
 
+        {/* MOBILE CATEGORIES */}
+        <div className="md:hidden w-full mt-8 px-4">
+          <div className="flex gap-4 overflow-x-auto no-scrollbar pb-2">
+
+            {[
+              { id: 1, src: "/images/hero/thm-hero-0.svg", label: "Entradas" },
+              { id: 2, src: "/images/hero/thm-hero-2.png", label: "Makis" },
+              { id: 3, src: "/images/hero/thm-hero-3.svg", label: "Burgers" },
+            ].map((item) => (
+              <button
+                key={item.id}
+                onClick={() => console.log(`categoria ${item.id}`)}
+                className="
+          group relative
+          flex flex-col items-center justify-center
+          min-w-[96px]
+          px-5 py-4
+          rounded-2xl
+          bg-white/10
+          border border-white/10
+          backdrop-blur-xl
+
+          transition-all duration-300 ease-out
+          active:scale-95
+
+          hover:bg-white/20
+        "
+              >
+                {/* GLOW */}
+                <div
+                  className="
+            absolute inset-0 rounded-2xl
+            opacity-0 group-hover:opacity-100
+            transition duration-300
+            bg-gradient-to-br from-primary/30 via-transparent to-transparent
+            blur-xl
+          "
+                />
+
+                {/* ICON */}
+                <Image
+                  src={item.src}
+                  alt={item.label}
+                  width={64}
+                  height={64}
+                  className="
+            relative z-10
+            transition-transform duration-300
+            group-hover:scale-110
+          "
+                />
+
+                {/* LABEL */}
+                <span
+                  className="
+            relative z-10
+            text-sm font-semibold text-white mt-2
+            tracking-wide
+          "
+                >
+                  {item.label}
+                </span>
+              </button>
+            ))}
+
+          </div>
+        </div>
       </div>
     </section>
   );

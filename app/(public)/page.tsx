@@ -1,10 +1,27 @@
+import Footer from "@/src/components/ui/Footer";
+import About from "@/src/features/home/components/about/About";
+import Blog from "@/src/features/home/components/blog/Blog";
+import FoodCategory from "@/src/features/home/components/category/FoodCategory";
+import Chefs from "@/src/features/home/components/chefs/Chefs";
+import Clients from "@/src/features/home/components/clients/Clients";
+import Experience from "@/src/features/home/components/experience/Experience";
 import Hero from "@/src/features/home/components/hero/Hero";
+import OurMenu from "@/src/features/home/components/menu/OurMenu";
+import ActiveProcess from "@/src/features/home/components/process/ActiveProcess";
 
 export default function Home() {
   return (
     <>
-      <h2>Aqui va el Logo</h2>
       <Hero />
+      <About />
+      <FoodCategory />
+      <Experience />
+      <OurMenu />
+      <Clients />
+      <Chefs />
+      <ActiveProcess />
+      <Blog />
+      <Footer />
     </>
   );
 }
