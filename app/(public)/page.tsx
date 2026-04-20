@@ -8,6 +8,7 @@ import Experience from "@/src/features/home/components/experience/Experience";
 import Hero from "@/src/features/home/components/hero/Hero";
 import OurMenu from "@/src/features/home/components/menu/OurMenu";
 import ActiveProcess from "@/src/features/home/components/process/ActiveProcess";
+import Testimonials from "@/src/features/home/components/testimonials/Testimonials";
 
 export default function Home() {
   return (
@@ -16,9 +17,10 @@ export default function Home() {
       <About />
       <FoodCategory />
       <Experience />
-      <OurMenu />
       <Clients />
+      <OurMenu />
       <Chefs />
+      <Testimonials />
       <ActiveProcess />
       <Blog />
       <Footer />

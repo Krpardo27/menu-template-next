@@ -581,13 +581,13 @@ export default function OurMenu({}) {
           {activeProduct && (
             <div
               className="
-      grid lg:grid-cols-2 gap-10 items-center
+      flex flex-col lg:grid lg:grid-cols-2 gap-10
       mt-10 p-6 rounded-2xl
       
     "
             >
               {/* IMAGE DINÁMICA */}
-              <div className="relative w-full aspect-square">
+              <div className="relative w-full aspect-[4/3] sm:aspect-square max-w-sm mx-auto mb-10">
                 {activeCategory?.image && (
                   <Image
                     src={activeCategory.image}
@@ -600,18 +600,17 @@ export default function OurMenu({}) {
               </div>
 
               {/* LISTA DE DISHES */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="flex flex-col gap-3">
                 {activeProduct.dishes.map((dish) => {
                   const isActive = dish.id === activeDish;
 
                   return (
                     <button
                       key={dish.id}
-                      onMouseEnter={() => setActiveDish(dish.id)}
                       onClick={() => setActiveDish(dish.id)}
                       className={`
           relative flex items-center gap-4
-          p-2 rounded-2xl text-left
+          p-4 rounded-2xl text-left
           transition-all duration-300
 
           ${

@@ -1,7 +1,6 @@
 import Button from "@/src/components/ui/button/Button";
 import Heading from "@/src/components/ui/typography/Heading";
 import Image from "next/image";
-import { FaHeart, FaShareAlt } from "react-icons/fa";
 
 export default function Chefs() {
   const chefs = [
