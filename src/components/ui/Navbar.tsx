@@ -49,9 +49,6 @@ export default function Navbar() {
             <Link href="/menu">Menu</Link>
           </li> */}
           <li>
-            <Link href="/about">No</Link>
-          </li>
-          <li>
             <Link href="/blog">Blog</Link>
           </li>
 
