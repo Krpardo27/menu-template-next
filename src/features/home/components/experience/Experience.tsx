@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Heading from "@/src/components/ui/typography/Heading";
+import { motion } from "framer-motion";
+import MotionHeading from "@/src/components/ui/typography/MotionHeading";
 import Image from "next/image";
 
 import Lightbox from "yet-another-react-lightbox";
@@ -16,6 +17,39 @@ export default function Experience() {
   const [hasAnimated, setHasAnimated] = useState(false);
 
   const [count, setCount] = useState(0);
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.14,
+        delayChildren: 0.15,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 24 },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.5,
+      },
+    },
+  };
+
+  const galleryVariants = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.1,
+      },
+    },
+  };
 
   useEffect(() => {
     const el = ref.current;
@@ -67,128 +101,153 @@ export default function Experience() {
   return (
     <section className="py-16 lg:py-24 p-4 flex-col">
       <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-20 ">
-        <div className="grid grid-cols-2 gap-4 order-2 lg:order-1">
+        <motion.div
+          className="grid grid-cols-2 gap-4 order-2 lg:order-1"
+          variants={galleryVariants}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.25 }}
+        >
           {/* GRANDES */}
-          <div
+          <motion.div
             onClick={() => {
               setIndex(0);
               setOpen(true);
             }}
             className="relative rounded-2xl overflow-hidden cursor-pointer"
+            variants={itemVariants}
+            whileHover={{ y: -6, scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
           >
             <Image
               src="/images/experience/choose-1.png"
               alt=""
               width={400}
               height={500}
-              className="object-cover"
+              className="object-cover transition-transform duration-500 hover:scale-105"
             />
-          </div>
+          </motion.div>
 
-          <div
+          <motion.div
             onClick={() => {
               setIndex(1);
               setOpen(true);
             }}
             className="relative rounded-2xl overflow-hidden lg:aspect-square"
+            variants={itemVariants}
+            whileHover={{ y: -6, scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
           >
             <Image
               src="/images/experience/choose-2.png"
               alt=""
               width={400}
               height={500}
-              className="object-cover"
+              className="object-cover transition-transform duration-500 hover:scale-105"
             />
-          </div>
+          </motion.div>
 
-          <div className="grid grid-cols-3 gap-4 col-span-2">
+          <motion.div className="grid grid-cols-3 gap-4 col-span-2" variants={itemVariants}>
             {/* IZQUIERDA (grandes) */}
             <div className="col-span-2 flex gap-4">
-              <div
+              <motion.div
                 onClick={() => {
                   setIndex(3);
                   setOpen(true);
                 }}
                 className="relative w-[60%] rounded-xl overflow-hidden"
+                whileHover={{ y: -6, scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
               >
                 <Image
                   src="/images/experience/choose-3.png"
                   alt=""
                   width={600}
                   height={600}
-                  className="object-cover"
+                  className="object-cover transition-transform duration-500 hover:scale-105"
                 />
-              </div>
+              </motion.div>
 
-              <div
+              <motion.div
                 onClick={() => {
                   setIndex(4);
                   setOpen(true);
                 }}
                 className="relative w-[40%] rounded-xl overflow-hidden"
+                whileHover={{ y: -6, scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
               >
                 <Image
                   src="/images/experience/choose-4.png"
                   alt=""
                   width={200}
                   height={100}
-                  className="object-cover"
+                  className="object-cover transition-transform duration-500 hover:scale-105"
                 />
-              </div>
+              </motion.div>
             </div>
 
             {/* DERECHA (pequeñas) */}
             <div className="flex flex-col">
-              <div
+              <motion.div
                 onClick={() => {
                   setIndex(5);
                   setOpen(true);
                 }}
                 className="relative rounded-xl overflow-hidden scale-90"
+                whileHover={{ y: -6, scale: 0.96 }}
+                whileTap={{ scale: 0.9 }}
               >
                 <Image
                   src="/images/experience/choose-5.png"
                   alt=""
                   width={200}
                   height={100}
-                  className="object-cover"
+                  className="object-cover transition-transform duration-500 hover:scale-105"
                 />
-              </div>
+              </motion.div>
             </div>
-          </div>
-        </div>
-        <div ref={ref} className="flex flex-col gap-6 text-white order-1 lg:order-2">
+          </motion.div>
+        </motion.div>
+        <motion.div
+          ref={ref}
+          className="flex flex-col gap-6 text-white order-1 lg:order-2"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.3 }}
+        >
           {/* TITLES */}
           <div className="flex flex-col gap-3">
-            <Heading
+            <MotionHeading
               level={1}
               className="italic text-[28px] md:text-[32px] opacity-80 font-(family-name:--font-great-vibes)"
             >
               ¿Por qué elegirnos?
-            </Heading>
+            </MotionHeading>
 
-            <Heading
+            <MotionHeading
               level={2}
               className="font-bold text-[28px] md:text-[40px] lg:text-[56px] leading-tight"
             >
-              <span className="text-primary">Ex</span>perience the best <br />
-              food quality
-            </Heading>
+              <span className="text-primary">Ex</span>perimenta la mejor 
+              calidad gastronómica
+            </MotionHeading>
           </div>
 
           {/* DESCRIPTION */}
-          <p className="opacity-70 max-w-md leading-relaxed">
+          <motion.p className="opacity-70 max-w-md leading-relaxed" variants={itemVariants}>
             Ofrecemos calidad, rapidez y una experiencia única en cada plato.
             Cada ingrediente está cuidadosamente seleccionado para entregarte lo
             mejor.
-          </p>
+          </motion.p>
 
           {/* ICONS */}
-          <div className="flex gap-4 pt-2 justify-center lg:justify-start">
+          <motion.div className="flex gap-4 pt-2 justify-center lg:justify-start" variants={itemVariants}>
             {[
-              { src: "/images/experience/Cookie.svg", label: "Fresh Food" },
-              { src: "/images/experience/Hamburger.svg", label: "Fast Delivery" },
-              { src: "/images/experience/Wine.svg", label: "Premium Taste" },
+              { src: "/images/experience/Cookie.svg", label: "Comida fresca" },
+              { src: "/images/experience/Hamburger.svg", label: "Entrega rápida" },
+              { src: "/images/experience/Wine.svg", label: "Sabor premium" },
             ].map((item, i) => (
               <div
                 key={i}
@@ -231,27 +290,28 @@ export default function Experience() {
                 </span>
               </div>
             ))}
-          </div>
+          </motion.div>
 
           {/* EXPERIENCE BLOCK */}
-          <div
+          <motion.div
             className="
           flex items-center gap-6 mt-4
           border-l-4 border-primary pl-4
         "
+            variants={itemVariants}
           >
             <span className="text-4xl lg:text-5xl font-bold text-primary">
               {count}+
             </span>
 
             <div className="leading-tight">
-              <h3 className="text-lg font-semibold">Years of Experience</h3>
+              <h3 className="text-lg font-semibold">Años de experiencia</h3>
               <p className="text-sm opacity-60">
-                Delivering quality food consistently
+                Ofreciendo comida de calidad de forma constante
               </p>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
 
       {/* LIGHTBOX */}

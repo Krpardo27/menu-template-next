@@ -118,9 +118,9 @@ export default function Testimonials() {
   }, [emblaApi]);
 
   return (
-    <section className="py-20">
+    <section className="lg:py-20 py-8 px-4 lg:px-0">
       {/* HEADER */}
-      <div className="flex flex-col justify-center items-center text-center mb-12">
+      <div className="flex flex-col justify-center items-center text-center mb-12  p-4">
         <Heading
           level={1}
           className="italic tracking-wide text-[30px] md:text-[32px] font-(family-name:--font-great-vibes)"
@@ -197,7 +197,7 @@ export default function Testimonials() {
           onClick={() => emblaApi?.scrollPrev()}
           disabled={!canPrev}
           className={`
-      absolute left-0 top-1/2 -translate-y-1/2 z-10
+      absolute lg:left-0 left-3 top-1/2 lg:-translate-y-1/2 z-10
       w-10 h-10 flex items-center justify-center
       rounded-full
       backdrop-blur-md
@@ -206,8 +206,8 @@ export default function Testimonials() {
 
       ${
         canPrev
-          ? "bg-white/10 hover:bg-white/20 text-white"
-          : "bg-white/5 text-white/30 cursor-not-allowed"
+          ? "bg-black/40 hover:bg-primary text-white"
+          : "bg-black/20 text-white/30 cursor-not-allowed"
       }
     `}
         >
@@ -218,7 +218,7 @@ export default function Testimonials() {
           onClick={() => emblaApi?.scrollNext()}
           disabled={!canNext}
           className={`
-      absolute right-0 top-1/2 -translate-y-1/2 z-10
+      absolute lg:right-0 right-3 top-1/2 lg:-translate-y-1/2 z-10
       w-10 h-10 flex items-center justify-center
       rounded-full
       backdrop-blur-md
@@ -227,8 +227,8 @@ export default function Testimonials() {
 
       ${
         canNext
-          ? "bg-white/10 hover:bg-white/20 text-white"
-          : "bg-white/5 text-white/30 cursor-not-allowed"
+          ? "bg-black/40 hover:bg-primary text-white"
+          : "bg-black/20 text-white/30 cursor-not-allowed"
       }
     `}
         >

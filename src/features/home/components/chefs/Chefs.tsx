@@ -1,75 +1,95 @@
+"use client";
+
 import Button from "@/src/components/ui/button/Button";
-import Heading from "@/src/components/ui/typography/Heading";
+import MotionHeading from "@/src/components/ui/typography/MotionHeading";
+import { motion } from "framer-motion";
 import Image from "next/image";
 
 export default function Chefs() {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.14,
+        delayChildren: 0.15,
+      },
+    },
+  };
+
   const chefs = [
     {
       id: 1,
       image: "/images/chefs/chef-1.jpg",
       name: "Chef John Doe",
-      title: "Chief Chef",
+      title: "Chef principal",
       description:
-        "Discover how we maintain quality while delivering speed in every dish.",
+        "Descubre cómo mantenemos la calidad mientras ofrecemos rapidez en cada plato.",
     },
     {
       id: 2,
       image: "/images/chefs/chef-2.jpg",
       name: "Chef Jane Smith",
-      title: "Sous Chef",
+      title: "Sous chef",
       description:
-        "A deep dive into how every ingredient is handled with precision.",
+        "Un vistazo a fondo de cómo tratamos cada ingrediente con precisión.",
     },
     {
       id: 3,
       image: "/images/chefs/chef-3.jpg",
       name: "Chef Alex Brown",
-      title: "Pastry Chef",
-      description: "We explain why freshness is the backbone of our menu.",
+      title: "Chef pastelero",
+      description: "Te explicamos por qué la frescura es la base de nuestro menú.",
     },
     {
       id: 4,
       image: "/images/chefs/chef-4.jpg",
       name: "Chef Maria Gonzalez",
-      title: "Executive Chef",
+      title: "Chef ejecutiva",
       description:
-        "Discover the passion and expertise of Chef Maria, our culinary maestro.",
+        "Descubre la pasión y la experiencia de la chef Maria, nuestra maestra culinaria.",
     },
   ];
 
   return (
-    <section className="py-20">
+    <section className="lg:py-20 py-8 px-4 lg:px-0">
       {/* HEADER */}
-      <div className="flex flex-col justify-center items-center text-center">
-        <Heading
+      <motion.div
+        className="flex flex-col justify-center items-center text-center"
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.3 }}
+      >
+        <MotionHeading
           level={1}
           className="italic tracking-wide text-[30px] md:text-[32px] font-(family-name:--font-great-vibes)"
         >
           Chefs
-        </Heading>
+        </MotionHeading>
 
-        <Heading
+        <MotionHeading
           level={2}
           className="font-bold text-[20px] lg:text-[56px] leading-tight"
         >
-          <span className="text-primary">Me</span>et Our Chefs
-        </Heading>
-      </div>
+          <span className="text-primary">Co</span>noce a nuestros chefs
+        </MotionHeading>
+      </motion.div>
 
       {/* GRID */}
-      <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 py-12">
+      <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 py-12">
         {chefs.map((chef) => (
           <article
             key={chef.id}
             className="
-        group relative overflow-hidden rounded-2xl
+        group relative overflow-hidden rounded-2xl w-full max-w-85 mx-auto
         border border-white/10
         transition-all duration-300
         hover:border-white/20 hover:-translate-y-1
       "
           >
             {/* IMAGE */}
-            <div className="relative w-full aspect-[3/4] overflow-hidden">
+            <div className="relative w-full aspect-3/4 overflow-hidden">
               <Image
                 src={chef.image}
                 alt={chef.name}
@@ -82,7 +102,7 @@ export default function Chefs() {
               />
 
               {/* OVERLAY */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/40 to-transparent" />
 
               {/* CONTENT */}
               <div
@@ -118,7 +138,7 @@ export default function Chefs() {
         ))}
       </div>
       <div className="flex justify-center mt-6">
-        <Button variant="outline" size="lg">See All Chefs</Button>
+        <Button variant="outline" size="lg">Ver todos los chefs</Button>
       </div>
     </section>
   );

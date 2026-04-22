@@ -1,7 +1,7 @@
 import React from 'react'
 
-export default function Menu() {
+export default function page() {
   return (
-    <div>Menu page</div>
+    <div>page</div>
   )
 }

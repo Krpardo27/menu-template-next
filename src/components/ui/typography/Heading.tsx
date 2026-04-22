@@ -7,7 +7,11 @@ type Props = {
   className?: string;
 };
 
-export default function Heading({ children, level = 1, className }: Props) {
+export default function Heading({
+  children,
+  level = 1,
+  className,
+}: Props) {
   const Tag: React.ElementType = `h${level}`;
 
   const sizeMap: Record<1 | 2 | 3 | 4 | 5 | 6, string> = {
@@ -19,13 +23,15 @@ export default function Heading({ children, level = 1, className }: Props) {
     6: "text-xs",
   };
 
+  const headingClassName = clsx(
+    "tracking-tight",
+    sizeMap[level],
+    className
+  );
+
   return (
     <Tag
-      className={clsx(
-        "tracking-tight",
-        sizeMap[level],
-        className
-      )}
+      className={headingClassName}
     >
       {children}
     </Tag>
