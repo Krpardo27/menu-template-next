@@ -1,7 +1,7 @@
 "use client";
 
 import Button from "@/src/components/ui/button/Button";
-import MotionHeading from "@/src/components/ui/typography/MotionHeading";
+import Heading from "@/src/components/ui/typography/Heading";
 import { motion } from "framer-motion";
 import Image from "next/image";
 
@@ -61,19 +61,19 @@ export default function Chefs() {
         whileInView="show"
         viewport={{ once: true, amount: 0.3 }}
       >
-        <MotionHeading
+        <Heading
           level={1}
           className="italic tracking-wide text-[30px] md:text-[32px] font-(family-name:--font-great-vibes)"
         >
           Chefs
-        </MotionHeading>
+        </Heading>
 
-        <MotionHeading
+        <Heading
           level={2}
           className="font-bold text-[20px] lg:text-[56px] leading-tight"
         >
           <span className="text-primary">Co</span>noce a nuestros chefs
-        </MotionHeading>
+        </Heading>
       </motion.div>
 
       {/* GRID */}

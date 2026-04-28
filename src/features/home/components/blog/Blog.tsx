@@ -1,6 +1,6 @@
 "use client";
 
-import MotionHeading from '@/src/components/ui/typography/MotionHeading'
+import Heading from '@/src/components/ui/typography/Heading'
 import { motion } from 'framer-motion'
 import Image from 'next/image'
 import { FaHeart, FaShareAlt } from 'react-icons/fa'
@@ -53,18 +53,18 @@ export default function Blog() {
         whileInView="show"
         viewport={{ once: true, amount: 0.3 }}
       >
-        <MotionHeading
+        <Heading
           level={1}
           className="italic tracking-wide text-[30px] md:text-[32px] font-(family-name:--font-great-vibes)"
         >
           Publicaciones del blog
-        </MotionHeading>
-        <MotionHeading
+        </Heading>
+        <Heading
           level={2}
           className="font-bold text-[20px] lg:text-[56px] leading-tight"
         >
           <span className="text-primary">Úl</span>timas noticias y blog
-        </MotionHeading>
+        </Heading>
       </motion.div>
       <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 py-12">
         {posts.map((post) => (

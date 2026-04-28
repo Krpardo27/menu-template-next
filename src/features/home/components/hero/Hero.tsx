@@ -1,6 +1,6 @@
 "use client";
 
-import MotionHeading from "@/src/components/ui/typography/MotionHeading";
+import Heading from "@/src/components/ui/typography/Heading";
 import { motion } from "framer-motion";
 import type { MouseEvent } from "react";
 import Image from "next/image";
@@ -49,42 +49,37 @@ export default function Hero() {
     >
       {/* BACKGROUND */}
       <div className="absolute inset-0 -z-10">
-        <div
-          className="
-      w-full h-full
-      bg-[url('/images/hero/hero-home.png')]
-      bg-cover bg-top bg-no-repeat
-    "
+        <Image
+          src="/images/hero/hero-home.png"
+          alt="Hero background"
+          fill
+          sizes="100vw"
+          className="object-cover"
+          priority={false}
         />
         <div className="absolute inset-0 bg-black/60" />
       </div>
 
-      {/* OVERLAY */}
-      <div className="absolute inset-0 bg-black/60" />
       {/* CONTENT */}
       <div className="max-w-6xl relative z-10 w-full mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-10 items-center pb-8 md:pb-0 mt-8">
         {/* TEXT */}
-        <motion.div
+        <div
           className="flex flex-col gap-4 text-white p-4 sm:p-5 max-w-xl mx-auto md:mx-0 items-center md:items-start text-center md:text-left"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.35 }}
         >
-          <MotionHeading
+          <Heading
             level={1}
             className="italic tracking-wide text-[30px] md:text-[32px] font-(family-name:--font-great-vibes)"
           >
             ¡Es rápido y delicioso!
-          </MotionHeading>
+          </Heading>
 
-          <MotionHeading
+          <Heading
             level={2}
             className="font-(family-name:--font-inter) font-bold text-[34px] sm:text-[44px] lg:text-[60px] leading-[1.08] max-w-[16ch]"
           >
             <span className="text-primary">El</span> arte de la calidad <br />
             en comida rápida
-          </MotionHeading>
+          </Heading>
 
           <motion.span className="text-sm sm:text-base opacity-90 max-w-[34ch]" variants={itemVariants}>
             Experimenta la combinación perfecta de rapidez y calidad con nuestro menú.
@@ -103,7 +98,7 @@ export default function Hero() {
               Explora nuestro menú
             </Link>
           </motion.div>
-        </motion.div>
+        </div>
 
         {/* IMAGE */}
         <div className="flex justify-center relative">
@@ -132,6 +127,7 @@ export default function Hero() {
                 alt="Categoria 1"
                 width={80}
                 height={80}
+                sizes="80px"
                 className="
         w-14 md:w-16 lg:w-20 h-auto
         transition-transform duration-300
@@ -157,6 +153,7 @@ export default function Hero() {
                 alt="Categoria 2"
                 width={80}
                 height={80}
+                sizes="80px"
                 className="
         w-14 md:w-16 lg:w-20 h-auto
         transition-transform duration-300
@@ -182,6 +179,7 @@ export default function Hero() {
                 alt="Categoria 3"
                 width={80}
                 height={80}
+                sizes="80px"
                 className="
         w-14 md:w-16 lg:w-20 h-auto
         transition-transform duration-300
@@ -214,6 +212,7 @@ export default function Hero() {
                   src="/images/hero/hoja.svg"
                   alt="Hoja decorativa"
                   fill
+                  sizes="300px"
                   className="object-contain"
                 />
               </motion.div>
@@ -236,9 +235,10 @@ export default function Hero() {
                   src="/images/hero/hero-1.png"
                   alt="Imagen principal"
                   fill
-                  sizes="(min-width: 1024px) 480px, (min-width: 768px) 420px, 300px"
-                  className="object-cover rounded-full lg:ml-10"
                   priority
+                  fetchPriority="high"
+                  sizes="(max-width: 768px) 280px, (max-width: 1024px) 400px, 480px"
+                  className="object-cover rounded-full lg:ml-10"
                 />
               </motion.div>
             </motion.div>
@@ -292,6 +292,7 @@ export default function Hero() {
                   alt={item.label}
                   width={64}
                   height={64}
+                  sizes="64px"
                   className="
             relative z-10
             transition-transform duration-300

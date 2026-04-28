@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import MotionHeading from "@/src/components/ui/typography/MotionHeading";
+import Heading from "@/src/components/ui/typography/Heading";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
@@ -37,7 +37,7 @@ export default function About() {
   };
 
   const images = [
-    "/images/about/about-1.png", // principal
+    "/images/about/about-1.png", 
     "/images/about/about-2.png",
     "/images/about/about-3.png",
   ];
@@ -53,20 +53,20 @@ export default function About() {
           whileInView="show"
           viewport={{ once: true, amount: 0.3 }}
         >
-          <MotionHeading
+          <Heading
             level={1}
             className="italic text-[30px] md:text-[32px] font-(family-name:--font-great-vibes)"
           >
             Sobre nosotros
-          </MotionHeading>
+          </Heading>
 
-          <MotionHeading
+          <Heading
             level={2}
             className="font-bold text-[20px] lg:text-[56px] leading-tight"
           >
             <span className="text-primary">Cre</span>amos los mejores <br />
             productos gastronómicos
-          </MotionHeading>
+          </Heading>
 
           <motion.p className="opacity-80 max-w-md" variants={itemVariants}>
             Experimenta la combinación perfecta de rapidez y calidad con

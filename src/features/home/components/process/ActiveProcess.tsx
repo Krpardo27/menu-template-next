@@ -1,6 +1,6 @@
 "use client";
 
-import MotionHeading from "@/src/components/ui/typography/MotionHeading";
+import Heading from "@/src/components/ui/typography/Heading";
 import { motion } from "framer-motion";
 
 export default function ActiveProcess() {
@@ -55,17 +55,17 @@ export default function ActiveProcess() {
           viewport={{ once: true, amount: 0.3 }}
         >
 
-          <MotionHeading
+          <Heading
             level={1}
             className="italic tracking-wide text-[28px] sm:text-[30px] md:text-[32px] font-(family-name:--font-great-vibes) text-center lg:text-left"
           >
             Proceso activo del restaurante
-          </MotionHeading>
+          </Heading>
 
-          <MotionHeading level={2} className="text-2xl sm:text-3xl md:text-[40px] lg:text-4xl font-bold leading-tight text-center lg:text-left max-w-[18ch] mx-auto lg:mx-0">
+          <Heading level={2} className="text-2xl sm:text-3xl md:text-[40px] lg:text-4xl font-bold leading-tight text-center lg:text-left max-w-[18ch] mx-auto lg:mx-0">
             <span className="text-primary">Do</span>cumentamos cada proceso
             de preparación hasta el resultado final
-          </MotionHeading>
+          </Heading>
 
           <motion.p className="text-sm sm:text-base opacity-90 text-center lg:text-left max-w-[48ch] mx-auto lg:mx-0" variants={itemVariants}>
             Seguimos cada etapa con cuidado para garantizar calidad,

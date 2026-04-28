@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import MotionHeading from "@/src/components/ui/typography/MotionHeading";
+import Heading from "@/src/components/ui/typography/Heading";
 import Image from "next/image";
 
 import Lightbox from "yet-another-react-lightbox";
@@ -219,20 +219,20 @@ export default function Experience() {
         >
           {/* TITLES */}
           <div className="flex flex-col gap-3">
-            <MotionHeading
+            <Heading
               level={1}
               className="italic text-[28px] md:text-[32px] opacity-80 font-(family-name:--font-great-vibes)"
             >
               ¿Por qué elegirnos?
-            </MotionHeading>
+            </Heading>
 
-            <MotionHeading
+            <Heading
               level={2}
               className="font-bold text-[28px] md:text-[40px] lg:text-[56px] leading-tight"
             >
               <span className="text-primary">Ex</span>perimenta la mejor 
               calidad gastronómica
-            </MotionHeading>
+            </Heading>
           </div>
 
           {/* DESCRIPTION */}

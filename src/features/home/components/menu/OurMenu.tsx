@@ -1,6 +1,6 @@
 "use client";
 
-import MotionHeading from "@/src/components/ui/typography/MotionHeading";
+import Heading from "@/src/components/ui/typography/Heading";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import { useState } from "react";
@@ -553,19 +553,19 @@ export default function OurMenu({}) {
         whileInView="show"
         viewport={{ once: true, amount: 0.3 }}
       >
-        <MotionHeading
+        <Heading
           level={1}
           className="italic tracking-widest text-[30px] md:text-[32px] font-(family-name:--font-great-vibes)"
         >
           Elige y disfruta
-        </MotionHeading>
+        </Heading>
 
-        <MotionHeading
+        <Heading
           level={2}
           className="font-bold text-[20px] lg:text-[56px] leading-tight"
         >
           <span className="text-primary">De</span> nuestro menú
-        </MotionHeading>
+        </Heading>
       </motion.div>
 
       {/* CATEGORIES */}
